@@ -15,12 +15,7 @@
 }
 
 html {
-  background:
-    radial-gradient(circle at 15% 12%, rgba(255, 215, 0, 0.55) 0, transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(200, 16, 46, 0.45) 0, transparent 38%),
-    radial-gradient(circle at 20% 88%, rgba(212, 175, 55, 0.45) 0, transparent 42%),
-    radial-gradient(circle at 85% 92%, rgba(255, 215, 0, 0.5) 0, transparent 40%),
-    var(--red-dark);
+  background-color: #F7F0E3;
 }
 
 body {
@@ -32,7 +27,7 @@ body {
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  background-image: url("../img/fondo.jpeg");
+  background-color: #F7F0E3 ;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -89,9 +84,9 @@ section h2 {
   display: inline-block;
   outline: none;
   border-radius: 60px;
-  border: 3px solid var(--gold-dark);
+  border: 3px solid #E83E8C;
   box-shadow: inset 2px 2px 2px 0px rgba(255, 255, 255, .5), 7px 7px 20px 0px rgba(0, 0, 0, .15), 4px 4px 5px 0px rgba(0, 0, 0, .1);
-  background: var(--red-dark);
+  background: #E83E8C;
   z-index: 1;
 }
 
@@ -109,7 +104,7 @@ section h2 {
   z-index: -1;
   box-shadow: inset 2px 2px 2px 0px rgba(255, 255, 255, .5), 7px 7px 20px 0px rgba(0, 0, 0, .1), 4px 4px 5px 0px rgba(0, 0, 0, .1);
   transition: all 0.3s ease;
-  background-color: var(--yellow);
+  background-color: #E83E8C;
   right: 0;
   border-radius: 60px;
 }
@@ -151,14 +146,14 @@ section h2 {
   max-width: 380px;
   height: 320px;
   margin: 15px auto;
-  border: 14px solid var(--gold-dark);
-  outline: 4px solid var(--gold-dark);
+  border: 14px solid #E83E8C;
+  outline: 4px solid #E83E8C;
   border-radius: 18px;
   box-shadow:
     0 10px 24px rgba(23, 38, 74, 0.35),
     0 4px 10px rgba(0, 0, 0, 0.15);
   overflow: hidden;
-  background-color: var(--cream);
+  background-color: #E83E8C;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -186,7 +181,7 @@ section h2 {
 
 .botonConfirmar {
   font-size: 1.5rem;
-  background: var(--red);
+  background: #E83E8C;
   outline: 4px solid var(--yellow);
 }
 
