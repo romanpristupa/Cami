@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.2/moment.min.js"></script>
+  <script src="https://kit.fontawesome.com/4635025c29.js" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/jpg" href="img/header.jpg"/>
+  <title>Ali Fest</title>
+  <!-- FACEBOOK Open Graph === -->
+  <meta property="og:url" content="https://romanpristupa.github.io/AliFest/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Ali Fest" />
+<meta property="og:description" content="Ali Fest" />
+<meta property="og:image" content="https://romanpristupa.github.io/AliFest/img/vistaprevia.jpg" />
+<meta property="og:image:secure_url" content="https://romanpristupa.github.io/AliFest/img/vistaprevia.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="418" />
+<meta property="og:site_name" content="Ali Fest" />
+<meta property="fb:app_id" content="330307617951079" />
+</head>
+<body>
+  <header>
+    <img src="img/header.jpg" alt="Foto Paw Patrol">
+    <h2 class="letra">Ubicación :</h2>
+    <iframe class="mapa" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3276.789361644444!2d-58.306133623523486!3d-34.7860776671526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a32c72d3ef238f%3A0x37fc842f55f38dc3!2sAv.%20Gdor.%20Monteverde%202321%2C%20B1881%20San%20Francisco%20Solano%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1796175777541!5m2!1ses!2sar" width="400" height="400" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <audio id="background-audio" loop>
+      <source src="grabacion.mp3" type="audio/mp3">
+    </audio>
+  </header>
+
+  <div id="resultado"></div>
+  <div id="minuto"></div>
+
+  <section>
+    <h2>No Faltes !</h2>
+    <article>
+      <a href="https://api.whatsapp.com/send?phone=5491137602211&text=Confirmo%C2%A0mi%C2%A0presencia" id="confirmLink">
+        <button class="botonConfirmar botonAgendame" id="confirmBtn">
+          <i class="fa-solid fa-square-check"></i> Confirmar Presencia
+        </button>
+      </a>
+    </article>
+  </section>
+
+  <script type="text/javascript">
+    var final = moment("2026-12-10T12:00:00");
+    setInterval(function() {
+      var inicio = moment();
+      var duracion = final.diff(inicio);
+      var intervalo = moment.duration(duracion);
+      var dias = Math.floor(intervalo.asDays());
+      var horas = intervalo.hours();
+      var minutos = intervalo.minutes();
+      var segundos = intervalo.seconds();
+      $("#resultado").html("Faltan " + dias + " Días");
+      $("#minuto").html(horas + ":" + minutos + ":" + segundos);
+    }, 1000);
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var audio = document.getElementById('background-audio');
+      audio.muted = false;
+      audio.play().catch(function(error) {
+        console.log('Autoplay con sonido bloqueado:', error);
+      });
+
+      document.body.addEventListener('click', function() {
+        audio.muted = false;
+        if (audio.paused) audio.play();
+      }, { once: true });
+
+      // ---- Animación del perrito corriendo al confirmar ----
+      var confirmLink = document.getElementById('confirmLink');
+      var confirmBtn = document.getElementById('confirmBtn');
+
+      confirmLink.addEventListener('click', function (e) {
+        if (confirmBtn.classList.contains('is-running')) {
+          return;
+        }
+        e.preventDefault();
+        confirmBtn.classList.add('is-running');
+
+        var runway = document.createElement('div');
+        runway.className = 'runway';
+        runway.innerHTML =
+          '<div class="ground"></div>' +
+          '<div class="bubble">¡Voy para allá!</div>' +
+          '<svg class="pup" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">' +
+            '<g class="legs">' +
+              '<rect x="60" y="88" width="10" height="24" rx="5" fill="#B2701A"/>' +
+              '<rect x="120" y="88" width="10" height="24" rx="5" fill="#8C5714"/>' +
+            '</g>' +
+            '<ellipse cx="100" cy="80" rx="55" ry="26" fill="#F2A93B"/>' +
+            '<circle cx="150" cy="62" r="22" fill="#F2A93B"/>' +
+            '<ellipse cx="163" cy="50" rx="8" ry="12" fill="#B2701A" transform="rotate(20 163 50)"/>' +
+            '<circle cx="158" cy="60" r="2.6" fill="#17264A"/>' +
+            '<ellipse cx="168" cy="70" rx="6" ry="4" fill="#17264A"/>' +
+            '<ellipse cx="55" cy="86" rx="16" ry="10" fill="#F2A93B"/>' +
+            '<path d="M35 86 q-15 -4 -22 6" stroke="#F2A93B" stroke-width="10" fill="none" stroke-linecap="round"/>' +
+            '<circle cx="150" cy="46" r="6" fill="#E2231A"/>' +
+          '</svg>';
+        document.body.appendChild(runway);
+        requestAnimationFrame(function () { runway.classList.add('active'); });
+
+        var pawCount = 6;
+        for (var i = 0; i < pawCount; i++) {
+          (function (i) {
+            setTimeout(function () {
+              var paw = document.createElement('div');
+              paw.className = 'paw';
+              paw.textContent = '🐾';
+              paw.style.left = (8 + i * 14) + '%';
+              runway.appendChild(paw);
+            }, 120 * i);
+          })(i);
+        }
+
+        setTimeout(function () {
+          window.location.href = confirmLink.href;
+          confirmBtn.classList.remove('is-running');
+          runway.classList.remove('active');
+          setTimeout(function () { runway.remove(); }, 300);
+        }, 1300);
+      });
+    });
+  </script>
+</body>
+</html>
